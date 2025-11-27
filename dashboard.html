@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Segmentation Dashboard</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --danger: #f87171;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            margin-top: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .chart-container {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .chart-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            height: auto;
+        }
+
+        .segment-profile {
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .badge-0 { background-color: var(--success); color: #000; }
+        .badge-1 { background-color: var(--danger); color: #fff; }
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Customer Segmentation Dashboard</h1>
+            <p>Unsupervised Learning Analysis for Personalized Marketing</p>
+        </div>
+
+        <div class="grid" id="stats-grid">
+            <!-- Stats will be injected here -->
+        </div>
+
+        <h2>Segment Profiles</h2>
+        <div class="grid" id="profiles-grid">
+            <!-- Profiles will be injected here -->
+        </div>
+
+        <h2>Visualizations</h2>
+        <div class="grid">
+            <div class="chart-container">
+                <h3>Elbow Method</h3>
+                <img src="assets/elbow_method.png" alt="Elbow Method">
+                <p class="stat-label">Optimal K determination</p>
+            </div>
+            <div class="chart-container">
+                <h3>Silhouette Score</h3>
+                <img src="assets/silhouette_score.png" alt="Silhouette Score">
+                <p class="stat-label">Cluster quality assessment</p>
+            </div>
+            <div class="chart-container">
+                <h3>PCA Visualization</h3>
+                <img src="assets/pca_clusters.png" alt="PCA Clusters">
+                <p class="stat-label">2D Projection of Segments</p>
+            </div>
+            <div class="chart-container">
+                <h3>t-SNE Visualization</h3>
+                <img src="assets/tsne_clusters.png" alt="t-SNE Clusters">
+                <p class="stat-label">Non-linear Manifold Projection</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Embedded Insights Data
+        const insights = {
+            "summary": {
+                "0": {
+                    "Recency": 51.15,
+                    "Frequency": 12.59,
+                    "Monetary": 6619.45,
+                    "Count": 2352,
+                    "Percent": 40.01,
+                    "Label": "Champions / Loyal"
+                },
+                "1": {
+                    "Recency": 301.51,
+                    "Frequency": 2.09,
+                    "Monetary": 616.7,
+                    "Count": 3526,
+                    "Percent": 59.99,
+                    "Label": "At Risk / Lost"
+                }
+            }
+        };
+
+        const statsGrid = document.getElementById('stats-grid');
+        const profilesGrid = document.getElementById('profiles-grid');
+
+        // Render Stats (Total Customers, etc.)
+        const totalCustomers = Object.values(insights.summary).reduce((acc, curr) => acc + curr.Count, 0);
+        
+        statsGrid.innerHTML = `
+            <div class="card">
+                <div class="stat-value">${totalCustomers}</div>
+                <div class="stat-label">Total Customers Analyzed</div>
+            </div>
+            <div class="card">
+                <div class="stat-value">${Object.keys(insights.summary).length}</div>
+                <div class="stat-label">Segments Identified</div>
+            </div>
+        `;
+
+        // Render Profiles
+        Object.entries(insights.summary).forEach(([id, data]) => {
+            const div = document.createElement('div');
+            div.className = 'card';
+            div.innerHTML = `
+                <span class="badge badge-${id}">Cluster ${id}</span>
+                <h3>${data.Label}</h3>
+                <div class="segment-profile">
+                    <p><strong>Recency:</strong> ${data.Recency} days</p>
+                    <p><strong>Frequency:</strong> ${data.Frequency} orders</p>
+                    <p><strong>Monetary:</strong> $${data.Monetary}</p>
+                    <p><strong>Size:</strong> ${data.Count} (${data.Percent}%)</p>
+                </div>
+                <p class="stat-label">
+                    ${id === '0' ? 
+                    "Action: Reward with loyalty programs, early access, and upsell opportunities." : 
+                    "Action: Re-engagement campaigns, win-back offers, and surveys to understand churn."}
+                </p>
+            `;
+            profilesGrid.appendChild(div);
+        });
+
+    </script>
+</body>
+</html>

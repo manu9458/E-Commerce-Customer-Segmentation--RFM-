@@ -1,0 +1,38 @@
+{
+    "summary": {
+        "0": {
+            "Recency": 51.15,
+            "Frequency": 12.59,
+            "Monetary": 6619.45,
+            "Count": 2352,
+            "Percent": 40.01,
+            "Label": "Unknown"
+        },
+        "1": {
+            "Recency": 301.51,
+            "Frequency": 2.09,
+            "Monetary": 616.7,
+            "Count": 3526,
+            "Percent": 59.99,
+            "Label": "Unknown"
+        }
+    },
+    "cluster_stats": [
+        {
+            "Cluster": 0,
+            "Recency": 51.15391156462585,
+            "Frequency": 12.592261904761905,
+            "Monetary": 6619.454767431973,
+            "Count": 2352,
+            "Percent": 40.013610071452874
+        },
+        {
+            "Cluster": 1,
+            "Recency": 301.5073737946682,
+            "Frequency": 2.085082246171299,
+            "Monetary": 616.6964166193987,
+            "Count": 3526,
+            "Percent": 59.986389928547126
+        }
+    ]
+}
